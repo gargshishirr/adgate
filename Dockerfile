@@ -3,14 +3,14 @@
 #   eligibility-service | spend-aggregator | traffic-sim
 # Optional: --build-arg HEALTH_PORT=<port> adds a health check on http://127.0.0.1:<port>/readyz.
 # Base images are pinned to exact versions; update them on purpose (Dependabot opens PRs).
-FROM eclipse-temurin:21.0.13_9-jdk-noble AS build
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS build
 WORKDIR /src
 COPY . .
 ARG MODULE
 RUN --mount=type=cache,target=/root/.m2 \
     chmod +x mvnw && ./mvnw -B -ntp -q -pl "${MODULE}" -am package -DskipTests
 
-FROM eclipse-temurin:21.0.13_9-jre-noble
+FROM eclipse-temurin:21.0.13.1_2-jre-noble
 ARG MODULE
 ARG HEALTH_PORT=""
 WORKDIR /app
